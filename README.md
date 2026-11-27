@@ -34,7 +34,7 @@ For run in dev you only need to run the next command and get docker installed in
 docker compose up -d
 ````
 
-this command up the database and auth service if you want to prove with other ENVs only change de environments in
+this command up the database and auth service if you want to prove with other ENVs only change the environments in
 `docker-compose.yaml`
 
 ### Prod
