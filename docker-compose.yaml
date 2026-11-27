@@ -1,0 +1,33 @@
+services:
+  db:
+    restart: always
+    container_name: postgres_database
+    image: postgres:19-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: spring_boot_database
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 5696
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/19/docker
+  spring_app:
+    container_name: auth_service
+    restart: always
+    depends_on:
+      - db
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_USER: prod
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: spring_boot_database
+      DB_USERNAME: postgres
+      DB_PASSWORD: 5696
+      JWT_SECRET: QrjD3LEI0SBqo9H7A3fjeUbD0Ytvt2J+gtGfi18wHEI=
+      JWT_USER: AUTH_SERVICE
+      ALLOWED_ORIGINS: http://localhost:3000,http://localhost:4173
